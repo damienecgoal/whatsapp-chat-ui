@@ -16,11 +16,10 @@ const ChatWindow = ({ contact, onBack }) => {
   const theme = useTheme();
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState('');
+  const [messageSent, setMessageSent] = useState(0); //count message sent and trigger use effect
 
-  const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
 
 useEffect(() => {
   let isMounted = true; // Move to useEffect scope
@@ -73,10 +72,10 @@ useEffect(() => {
     controller.abort();
     clearInterval(intervalId);
   };
-}, [contact]);
+}, [contact, messageSent]);
 
-  // if (loading) return <div>Loading...</div>;
-  // if (error) return <div>Error: {error.message}</div>;
+  if (loading) return <div>Loading...</div>;
+  if (error) return <div>Error: {error.message}</div>;
 
   const handleSend = async() => {
     // if (newMessage.trim() === '') return;
@@ -108,7 +107,7 @@ useEffect(() => {
     })
       });
       if (!response.ok) throw new Error('Network response was not ok');
-      fetchData();
+      setMessageSent(prev => prev + 1);
     } catch (err) {
       if (err.name !== 'AbortError') {
         setError(err);
