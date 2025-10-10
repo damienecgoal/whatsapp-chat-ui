@@ -51,7 +51,7 @@ useEffect(() => {
         }
       });
 
-      console.log('This is sort', sorted);
+      // console.log('This is new items',newItems);
 
       if (isMounted) setMessages(sorted);
 
@@ -166,11 +166,11 @@ useEffect(() => {
         flex: 1,
         overflowY: 'auto',
         p: 2,
-        // backgroundImage: 'url(/background.png)', 
-        // backgroundSize: 'cover',
-        // backgroundPosition: 'center',
-        // backgroundRepeat: 'no-repeat',
-        // backgroundAttachment: 'fixed'
+        backgroundImage: 'url(/background3.jpeg)', 
+        backgroundSize: 'cotain',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'repeat',
+        backgroundAttachment: 'fixed'
       }}>
         {messages.map((message) => (
           <Box
@@ -206,7 +206,7 @@ useEffect(() => {
                   : '18px 18px 18px 4px'
               }}
             >
-              <Typography>{!(message._data?.message?.conversation || message._data?.message?.extendedTextMessage) ?  `This message type is not supported and cannot be displayed. 此訊息類型不支援，無法顯示。` : message.body}</Typography>
+              <Typography style={{ whiteSpace: 'pre-line' }}>{!(message._data?.message?.conversation || message._data?.message?.extendedTextMessage) ?  `This message type is not supported and cannot be displayed. 此訊息類型不支援，無法顯示。` : message.body}</Typography>
               <Typography 
                 variant="caption" 
                 sx={{ 
@@ -284,7 +284,7 @@ function getAvatarColor(name) {
     '#009688', '#4caf50', '#8bc34a', '#cddc39',
     '#ffc107', '#ff9800', '#ff5722', '#795548'
   ];
-  const index = name.charCodeAt(0) % colors.length;
+  const index = name.charCodeAt(6) % colors.length;
   return colors[index];
 }
 

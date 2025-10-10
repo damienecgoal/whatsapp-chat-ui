@@ -7,7 +7,7 @@ const ChatApp = () => {
   const [contacts, setContacts] = useState([
     {
       id: 1,
-      name: 'Damien',
+      name: '+852 8765 4321',
       avatar: 'DA',
       whatsappid: '85295839587@s.whatsapp.net',
       // lastMessage: 'See you tomorrow!',
@@ -16,7 +16,7 @@ const ChatApp = () => {
     },
     {
       id: 2,
-      name: 'Alex',
+      name: '+852 8888 8888',
       avatar: 'AL',
       whatsappid: '85267486007@s.whatsapp.net',
       // lastMessage: 'The documents are ready',
@@ -25,21 +25,21 @@ const ChatApp = () => {
     },
     {
       id: 3,
-      name: 'Sam',
+      name: '+852 6666 6666',
       avatar: 'SA',
-      whatsappid: '85266003094@s.whatsapp.net',
+      whatsappid: '85257603932@s.whatsapp.net',
       // lastMessage: 'Meeting at 3pm',
       // unread: 5,
       online: false
     },
     {
       id: 4,
-      name: 'Goofy',
+      name: '+852 8888 6666',
       avatar: 'Go',
       whatsappid: '85268749166@s.whatsapp.net',
       // lastMessage: 'Meeting at 3pm',
       // unread: 5,
-      online: false
+      online: true
     },
   ]);
 

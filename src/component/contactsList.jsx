@@ -89,7 +89,7 @@ const getAvatarColor = (name) => {
     '#009688', '#4caf50', '#8bc34a', '#cddc39',
     '#ff9800', '#ff5722', '#795548', '#607d8b'
   ];
-  const index = name.charCodeAt(0) % colors.length;
+  const index = name.charCodeAt(6) % colors.length;
   return colors[index];
 };
 
